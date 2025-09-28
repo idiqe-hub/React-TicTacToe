@@ -1,0 +1,139 @@
+/* Font opsional */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+:root{
+  --bg: #0f172a;         /* slate-900 */
+  --card: rgba(255,255,255,0.06);
+  --border: rgba(255,255,255,0.12);
+  --ring: #60a5fa;       /* blue-400 */
+  --x: #22d3ee;          /* cyan-400 */
+  --o: #f472b6;          /* pink-400 */
+  --text: #e5e7eb;       /* gray-200 */
+  --muted: #9ca3af;      /* gray-400 */
+  --cell: 96px;          /* ukuran sel default */
+}
+
+*{ box-sizing:border-box; }
+html,body,#root{ height:100%; }
+body{
+  margin:0; font-family: Inter, system-ui, sans-serif; color:var(--text);
+  background: radial-gradient(1200px 800px at 20% 20%, #1e293b 0%, transparent 60%),
+              radial-gradient(1200px 800px at 80% 80%, #111827 0%, transparent 60%),
+              linear-gradient(180deg, #0b1020, #0a0f1f 60%, #0f172a);
+}
+
+/* Layout utama game */
+.game{
+  min-height:100%;
+  display:flex; align-items:center; justify-content:center;
+  padding:32px;
+}
+.game > .game-board, .game > .game-info{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+/* Board card */
+.game-board{
+  padding:24px;
+  display:flex; flex-direction:column; align-items:center; gap:16px;
+}
+
+/* Status badge */
+.status{
+  padding:8px 14px; border:1px solid var(--border); margin-bottom: 14px;
+  border-radius:999px; font-weight:600; letter-spacing:.2px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+/* Grid papan 3x3 */
+.board{
+  display:grid; grid-template-columns: repeat(3, var(--cell)); gap:10px;
+}
+
+/* Tombol sel */
+.square{
+  width: var(--cell); height: var(--cell);
+  display:flex; align-items:center; justify-content:center;
+  font-size: 2.4rem; font-weight:800; letter-spacing:1px;
+  color: var(--text);
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border:1px solid var(--border);
+  border-radius:16px;
+  cursor:pointer;
+  transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease, background .12s ease;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+}
+.square:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 10px 18px rgba(0,0,0,0.35);
+  border-color: rgba(255,255,255,0.22);
+}
+.square:focus{
+  outline:none;
+  box-shadow: 0 0 0 3px rgba(96,165,250,.35);
+}
+
+/* Saat sel sudah terisi: kursor normal */
+.square:not(:empty){ cursor: default; }
+
+/* Info panel (riwayat langkah) */
+.game-info{
+  margin-left:18px; padding:20px; min-width: 220px;
+  display:flex; flex-direction:column; gap:10px;
+}
+.game-info ol{ margin:0; padding-left: 18px; }
+.game-info li{ margin:6px 0; }
+.game-info button{
+  width:100%;
+  padding:8px 12px; border-radius:12px; border:1px solid var(--border);
+  background: rgba(255,255,255,0.04); color: var(--text);
+  cursor:pointer; transition: all .12s ease;
+}
+.game-info button:hover{ border-color: rgba(255,255,255,0.22); transform: translateY(-1px); }
+.game-info button.active{
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px rgba(96,165,250,.25);
+}
+
+/* Responsif */
+@media (max-width: 640px){
+  :root{ --cell: 80px; }
+  .game{ padding:16px; }
+  .game{ flex-direction:column; gap:16px; }
+  .game-info{ margin-left:0; width:100%; }
+}
+
+/* State ketika sudah ada pemenang: redupkan papan */
+.board.won .square{ opacity:.9; }
+
+.game-title{
+  margin: 0 0 8px 0;
+  font-size: clamp(22px, 3.8vw, 34px);
+  font-weight: 800;
+  letter-spacing: .4px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  line-height: 1.1;
+  /* gradient text pakai warna X dan O */
+  background: linear-gradient(90deg, var(--x), var(--o));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,.35));
+}
+
+.game-title span{
+  font-size: .55em;
+  font-weight: 600;
+  color: var(--muted);
+  /* fallback kalau gradient clip tidak berlaku */
+  -webkit-text-fill-color: currentColor;
+  opacity: .9;
+}
